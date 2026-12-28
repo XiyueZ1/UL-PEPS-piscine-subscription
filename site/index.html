@@ -187,6 +187,10 @@
   }
   let lang = "fr";
   try { const s = localStorage.getItem("lang"); if (s) lang = s; } catch (e) {}
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q && document.querySelector('nav.lang button[data-set="' + q + '"]')) lang = q;
+  } catch (e) {}
 
   function render() {
     document.body.className = lang + (/android/i.test(navigator.userAgent) ? " is-android" : "");
